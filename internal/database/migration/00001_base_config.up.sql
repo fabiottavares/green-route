@@ -1,0 +1,1 @@
+CREATE SCHEMA IF NOT EXISTS green_route;

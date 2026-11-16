@@ -1,0 +1,25 @@
+package app_error
+
+import "errors"
+
+var ErrMethodNotAllowed = errors.New("method not allowed")
+var ErrNotAuthenticated = errors.New("not authenticated")
+var ErrInvalidCredentials = errors.New("invalid credentials")
+var ErrEmailAlreadyExists = errors.New("email already exists")
+var ErrInvalidEmailOrPassword = errors.New("email and password are required")
+var ErrEmailOrPasswordIsInvalid = errors.New("email or password is invalid")
+var ErrEmailIsInvalid = errors.New("email is invalid")
+var ErrNameOrEmailOrPasswordIsInvalid = errors.New("name or email or password is invalid")
+var ErrInternalServerError = errors.New("internal Server Error")
+var ErrAccountNotFound = errors.New("account not found")
+var ErrNotFound = errors.New("record not found")
+var ErrAlreadyExists = errors.New("record already exists")
+var ErrReferenceNotFound = errors.New("referenced record does not exist")
+var ErrReferenceInUse = errors.New("record is in use by another record")
+var ErrRequiredField = errors.New("required field not provided")
+var ErrInvalidData = errors.New("invalid data")
+var ErrConflict = errors.New("concurrency conflict, please try again")
+var ErrTimeout = errors.New("operation timed out")
+var ErrUnavailable = errors.New("database unavailable")
+var ErrInvalidToken = errors.New("invalid token")
+var ErrExpiredToken = errors.New("expired token")

@@ -1,0 +1,236 @@
+basePath: /
+definitions:
+  '[Domain]-Account':
+    properties:
+      createdAt:
+        example: "2026-11-16T02:35:50.027552Z"
+        type: string
+      email:
+        example: account@email.com
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      name:
+        example: Account name
+        type: string
+    type: object
+  '[Dto]-ErrorResponse':
+    properties:
+      error:
+        example: Error description
+        type: string
+      status:
+        example: 400
+        type: integer
+    type: object
+  '[Dto]-LoginRequest':
+    properties:
+      email:
+        example: account@email.com
+        type: string
+      password:
+        example: Password@123456
+        type: string
+    type: object
+  '[Dto]-RegisterRequest':
+    properties:
+      email:
+        example: account@email.com
+        type: string
+      name:
+        example: Account name
+        type: string
+      password:
+        example: Password@123456
+        type: string
+    type: object
+  '[Dto]-RequestResetPasswordRequest':
+    properties:
+      email:
+        example: account@email.com
+        type: string
+    type: object
+  '[Dto]-ResetPasswordRequest':
+    properties:
+      email:
+        example: account@email.com
+        type: string
+      newPassword:
+        example: NewPassword@123456
+        type: string
+      resetPasswordKey:
+        example: a8f3c91d7e2b4a6f9c0d1e5b7a3f8c2d
+        type: string
+    type: object
+host: localhost:9000
+info:
+  contact: {}
+  description: API do Green Route.
+  title: Green Route API
+  version: "1.0"
+paths:
+  /account:
+    get:
+      description: Identifica a conta pelo JWT no cookie access_token e retorna seus
+        dados.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/[Domain]-Account'
+        "401":
+          description: Não autenticado
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "404":
+          description: Conta não encontrada
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "500":
+          description: Erro interno
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Retorna a conta autenticada
+      tags:
+      - Account
+  /login:
+    post:
+      consumes:
+      - application/json
+      description: Valida email e senha e define o cookie HttpOnly access_token com
+        o token JWT. Não retorna corpo na resposta.
+      parameters:
+      - description: Credenciais de acesso
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/[Dto]-LoginRequest'
+      responses:
+        "204":
+          description: Autenticado; cookie access_token definido no header Set-Cookie
+        "400":
+          description: Corpo inválido
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "401":
+          description: Credenciais inválidas
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "500":
+          description: Erro interno
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Autentica uma conta
+      tags:
+      - Auth
+  /logout:
+    post:
+      description: Invalida o cookie HttpOnly access_token, expirando-o imediatamente.
+        Não retorna corpo na resposta.
+      responses:
+        "204":
+          description: Sessão encerrada; cookie access_token removido via Set-Cookie
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Encerra a sessão
+      tags:
+      - Auth
+  /register:
+    post:
+      consumes:
+      - application/json
+      description: Cria uma conta com nome, email e senha.
+      parameters:
+      - description: Dados do cadastro
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/[Dto]-RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/[Domain]-Account'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Cadastra uma nova conta
+      tags:
+      - Auth
+  /request-reset-password:
+    post:
+      consumes:
+      - application/json
+      description: Envia email com link para redefinição de senha
+      parameters:
+      - description: Email da conta
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/[Dto]-RequestResetPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Solicitação feito com sucesso
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Solicita redefinição de senha
+      tags:
+      - Auth
+  /reset-password:
+    post:
+      consumes:
+      - application/json
+      description: Redefine a senha da conta
+      parameters:
+      - description: Email, chave de redefinicao e nova senha
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/[Dto]-ResetPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Redefinir senha
+      tags:
+      - Auth
+swagger: "2.0"
