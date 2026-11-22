@@ -22,15 +22,13 @@ func NewRouteScheduleRepository(db *pgxpool.Pool) *RouteScheduleRepository {
 	return &RouteScheduleRepository{db: db}
 }
 
-// Create grava um horário. Passe a tx para gravar dentro de uma transação
-// ou o pool para uso avulso. O Weekday.ID já deve estar resolvido.
 func (r *RouteScheduleRepository) Create(ctx context.Context, q queryRower, routeId uuid.UUID, s *domain.RouteSchedule) (*domain.RouteSchedule, error) {
 	const query = `
 		INSERT INTO green_route.route_schedule (route_id, weekday_id, start_at, end_at)
-		VALUES ($1, $2, $3, $4)
+		VALUES ($1, (SELECT id FROM green_route.weekday WHERE code = $2), $3, $4)
 		RETURNING id`
 
-	err := q.QueryRow(ctx, query, routeId, s.Weekday.ID, s.StartAt, s.EndAt).Scan(&s.ID)
+	err := q.QueryRow(ctx, query, routeId, s.Weekday.Code, s.StartAt, s.EndAt).Scan(&s.ID)
 	if err != nil {
 		return nil, mapPgError(err)
 	}

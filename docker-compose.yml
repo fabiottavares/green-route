@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgis/postgis:18-3.6
+    container_name: green-route-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: green_route
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d green_route"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: green-route-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      JWT_SECRET: Yg2erZ0Q2shLT6MH54UlAxeKA06c2nmYabfnN47qDenKHUkJoPsezNikWPgRxwRMKfHK7Rb0cEWymtvJszcKiT
+      JWT_DURATION: 24h
+
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: green_route
+      DB_SSLMODE: disable
+
+      APP_NAME: api
+      APP_PORT: 9000
+      APP_HOST: http://localhost
+      APP_CONTEXT_PATH: /api
+      APP_VERSION: v1
+
+    ports:
+      - "9000:9000"
+
+volumes:
+  pgdata:

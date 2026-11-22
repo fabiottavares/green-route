@@ -555,13 +555,13 @@ const docTemplate = `{
                     "type": "string",
                     "example": "10:30"
                 },
-                "id": {
-                    "type": "string",
-                    "example": "550e8400-e29b-41d4-a716-446655440000"
-                },
                 "startAt": {
                     "type": "string",
                     "example": "08:00"
+                },
+                "weekdayCode": {
+                    "type": "string",
+                    "example": "MONDAY"
                 }
             }
         },

@@ -111,11 +111,11 @@ definitions:
       endAt:
         example: "10:30"
         type: string
-      id:
-        example: 550e8400-e29b-41d4-a716-446655440000
-        type: string
       startAt:
         example: "08:00"
+        type: string
+      weekdayCode:
+        example: MONDAY
         type: string
     type: object
   '[Dto]-ErrorResponse':

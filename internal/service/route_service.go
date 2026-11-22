@@ -46,14 +46,14 @@ func (s *RouteService) Create(ctx context.Context, input dto.CreateRouteInput, a
 
 	schedules := make([]domain.RouteSchedule, 0, len(input.Schedules))
 	for i, in := range input.Schedules {
-		if in.WeekdayID == uuid.Nil() {
-			return nil, fmt.Errorf("%w: weekdayId is required at schedule %d", ErrInvalidRoute, i)
+		if in.WeekdayCode == "" {
+			return nil, fmt.Errorf("%w: weekdayCode is required at schedule %d", ErrInvalidRoute, i)
 		}
 		if !timeRegex.MatchString(in.StartAt) || !timeRegex.MatchString(in.EndAt) {
 			return nil, fmt.Errorf("%w: startAt and endAt must be HH:MM at schedule %d", ErrInvalidRoute, i)
 		}
 		schedules = append(schedules, domain.RouteSchedule{
-			Weekday: domain.Weekday{ID: in.WeekdayID},
+			Weekday: domain.Weekday{Code: in.WeekdayCode},
 			StartAt: in.StartAt,
 			EndAt:   in.EndAt,
 		})

@@ -34,10 +34,12 @@ func buildURL(scheme string) string {
 		Host:   fmt.Sprintf("%s:%s", dbHost, dbPort),
 		Path:   dbName,
 	}
+	fmt.Println(u.String())
 	return u.String()
 }
 
 func Connect(ctx context.Context, dsn string) (*pgxpool.Pool, error) {
+	fmt.Println(dsn)
 	cfg, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
 		return nil, fmt.Errorf("dsn inválido: %w", err)

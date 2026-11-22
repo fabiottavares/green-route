@@ -3,9 +3,9 @@ package dto
 import "uuid"
 
 type CreateRouteScheduleInput struct {
-	WeekdayID uuid.UUID `json:"id" example:"550e8400-e29b-41d4-a716-446655440000"`
-	StartAt   string    `json:"startAt" example:"08:00"`
-	EndAt     string    `json:"endAt" example:"10:30"`
+	WeekdayCode string `json:"weekdayCode" example:"MONDAY"`
+	StartAt     string `json:"startAt" example:"08:00"`
+	EndAt       string `json:"endAt" example:"10:30"`
 } // @name [Dto]-CreateRouteScheduleRequest
 
 type UpdateRouteScheduleInput struct {

@@ -44,10 +44,10 @@ type Config struct {
 }
 
 func Load() (*Config, error) {
-	err := LoadEnv()
-	if err != nil {
-		return nil, err
-	}
+	//err := LoadEnv()
+	//if err != nil {
+	//	return nil, err
+	//}
 
 	duration, err := time.ParseDuration(getEnv(EnvKey.JWT_DURATION, "2h"))
 	if err != nil {
@@ -57,13 +57,13 @@ func Load() (*Config, error) {
 	cfg := &Config{
 		App: App{
 			Name:        getEnv(EnvKey.APP_NAME, "app"),
-			Port:        getEnv(EnvKey.APP_PORT, "8080"),
-			Host:        getEnv(EnvKey.APP_HOST, "http://127.0.0.1"),
+			Port:        getEnv(EnvKey.APP_PORT, "9000"),
+			Host:        getEnv(EnvKey.APP_HOST, "http://localhost"),
 			ContextPath: getEnv(EnvKey.APP_CONTEXT_PATH, "/api"),
 			ApiVersion:  getEnv(EnvKey.APP_API_VERSION, "v1"),
 		},
 		Jwt: Jwt{
-			Secret:   os.Getenv(EnvKey.JWT_SECRET),
+			Secret:   getEnv(EnvKey.JWT_SECRET, "123456"),
 			Duration: duration,
 		},
 		Db: Db{
