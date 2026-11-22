@@ -59,10 +59,14 @@ func NewServer() (*Server, error) {
 	}
 
 	tokenManager := auth.NewTokenManager(config.Jwt.Secret, config.Jwt.Duration)
+	routeScheduleRepository := repository.NewRouteScheduleRepository(db)
+	routeRepository := repository.NewRouteRepository(db, routeScheduleRepository)
 	accountRepository := repository.NewAccountRepository(db)
 	mailService := service.NewMailService(config)
 	accountService := service.NewAccountService(mailService, accountRepository, tokenManager)
 	accountHandler := handler.NewAccountHandler(accountService)
+	routeService := service.NewRouteService(routeRepository)
+	routeHandler := handler.NewRouteHandler(routeService)
 
 	mux := http.NewServeMux()
 
@@ -73,6 +77,9 @@ func NewServer() (*Server, error) {
 	mux.HandleFunc(buildPath(http.MethodGet, config.API_BASE_URL(), "/account"), accountHandler.GetAccount)
 	mux.HandleFunc(buildPath(http.MethodPost, config.API_BASE_URL(), "/request-reset-password"), accountHandler.RequestResetPassword)
 	mux.HandleFunc(buildPath(http.MethodPost, config.API_BASE_URL(), "/reset-password"), accountHandler.ResetPassword)
+	mux.HandleFunc(buildPath(http.MethodPost, config.API_BASE_URL(), "/route/create"), routeHandler.Create)
+	mux.HandleFunc(buildPath(http.MethodGet, config.API_BASE_URL(), "/route/find-all"), routeHandler.FindAll)
+	mux.HandleFunc(buildPath(http.MethodGet, config.API_BASE_URL(), "/route/nearest"), routeHandler.FindNearest)
 
 	return &Server{
 		http: &http.Server{

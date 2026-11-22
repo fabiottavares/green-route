@@ -253,6 +253,139 @@
                     }
                 }
             }
+        },
+        "/route/create": {
+            "post": {
+                "description": "Cria uma rota com nome, geometria (lista de coordenadas, mínimo 2 pontos) e horários opcionais por dia da semana.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Route"
+                ],
+                "summary": "Cadastra uma nova rota",
+                "parameters": [
+                    {
+                        "description": "Dados da rota",
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/[Dto]-CreateRouteRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/[Domain]-Route"
+                        }
+                    },
+                    "400": {
+                        "description": "Corpo ou dados inválidos",
+                        "schema": {
+                            "$ref": "#/definitions/[Dto]-ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Erro interno",
+                        "schema": {
+                            "$ref": "#/definitions/[Dto]-ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/route/find-all": {
+            "get": {
+                "description": "Retorna todas as rotas ativas, com geometria e horários.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Route"
+                ],
+                "summary": "Lista as rotas",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/[Domain]-Route"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Erro interno",
+                        "schema": {
+                            "$ref": "#/definitions/[Dto]-ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/route/nearest": {
+            "get": {
+                "description": "Recebe uma coordenada e retorna a rota mais próxima e o ponto da rota mais perto da coordenada. Endpoint público.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Route"
+                ],
+                "summary": "Localiza a rota mais próxima",
+                "parameters": [
+                    {
+                        "type": "number",
+                        "default": -21.2453,
+                        "example": -21.2453,
+                        "description": "Latitude",
+                        "name": "latitude",
+                        "in": "query",
+                        "required": true
+                    },
+                    {
+                        "type": "number",
+                        "default": -44.9999,
+                        "example": -44.9999,
+                        "description": "Longitude",
+                        "name": "longitude",
+                        "in": "query",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/[Domain]-NearestRoute"
+                        }
+                    },
+                    "400": {
+                        "description": "Coordenada inválida",
+                        "schema": {
+                            "$ref": "#/definitions/[Dto]-ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Nenhuma rota encontrada",
+                        "schema": {
+                            "$ref": "#/definitions/[Dto]-ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Erro interno",
+                        "schema": {
+                            "$ref": "#/definitions/[Dto]-ErrorResponse"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -274,6 +407,155 @@
                 "name": {
                     "type": "string",
                     "example": "Account name"
+                }
+            }
+        },
+        "[Domain]-Coordinate": {
+            "type": "object",
+            "properties": {
+                "latitude": {
+                    "type": "number",
+                    "example": -21.2453
+                },
+                "longitude": {
+                    "type": "number",
+                    "example": -44.9999
+                }
+            }
+        },
+        "[Domain]-NearestRoute": {
+            "type": "object",
+            "properties": {
+                "closestPoint": {
+                    "$ref": "#/definitions/[Domain]-Coordinate"
+                },
+                "route": {
+                    "$ref": "#/definitions/[Domain]-Route"
+                }
+            }
+        },
+        "[Domain]-Route": {
+            "type": "object",
+            "properties": {
+                "accountId": {
+                    "type": "string",
+                    "example": "550e8400-e29b-41d4-a716-446655440003"
+                },
+                "createdAt": {
+                    "type": "string",
+                    "example": "2026-11-16T02:35:50.027552Z"
+                },
+                "geometry": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/[Domain]-Coordinate"
+                    }
+                },
+                "id": {
+                    "type": "string",
+                    "example": "550e8400-e29b-41d4-a716-446655440001"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Route name"
+                },
+                "schedules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/[Domain]-RouteSchedule"
+                    }
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "example": "2026-11-16T02:35:50.027552Z"
+                }
+            }
+        },
+        "[Domain]-RouteSchedule": {
+            "type": "object",
+            "properties": {
+                "endAt": {
+                    "type": "string",
+                    "example": "02:00"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                "startAt": {
+                    "type": "string",
+                    "example": "22:00"
+                },
+                "weekday": {
+                    "$ref": "#/definitions/[Domain]-Weekday"
+                }
+            }
+        },
+        "[Domain]-Weekday": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "example": "MONDAY"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Monday"
+                }
+            }
+        },
+        "[Dto]-Coordinate": {
+            "type": "object",
+            "properties": {
+                "latitude": {
+                    "type": "number",
+                    "example": -21.2453
+                },
+                "longitude": {
+                    "type": "number",
+                    "example": -44.9999
+                }
+            }
+        },
+        "[Dto]-CreateRouteRequest": {
+            "type": "object",
+            "properties": {
+                "geometry": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/[Dto]-Coordinate"
+                    }
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Route name"
+                },
+                "schedules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/[Dto]-CreateRouteScheduleRequest"
+                    }
+                }
+            }
+        },
+        "[Dto]-CreateRouteScheduleRequest": {
+            "type": "object",
+            "properties": {
+                "endAt": {
+                    "type": "string",
+                    "example": "10:30"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                "startAt": {
+                    "type": "string",
+                    "example": "08:00"
                 }
             }
         },

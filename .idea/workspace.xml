@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="8fe927d6-a4ae-4a88-8ab7-c4e48b5f1d64" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/docs/docs.go" beforeDir="false" afterPath="$PROJECT_DIR$/docs/docs.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/swagger.json" beforeDir="false" afterPath="$PROJECT_DIR$/docs/swagger.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/swagger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docs/swagger.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/app-error/error.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/app-error/error.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/database/migration/00001_base_config.up.sql" beforeDir="false" afterPath="$PROJECT_DIR$/internal/database/migration/00001_base_config.up.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/internal/server/server.go" beforeDir="false" afterPath="$PROJECT_DIR$/internal/server/server.go" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Go File" />
+      </list>
+    </option>
+  </component>
+  <component name="GOROOT" url="file:///usr/local/go" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0690092060813564E-24" />
+      <entry key="MS500" value="1.6061876800348795E-5" />
+      <entry key="S2" value="0.06403514785599115" />
+      <entry key="S5" value="0.43278763801329445" />
+      <entry key="S10" value="1.1214072051346176" />
+      <entry key="S30" value="2.6000572397314756" />
+      <entry key="S60" value="3.456901759652716" />
+      <entry key="M2" value="4.565318534374147" />
+      <entry key="M5" value="8.876398289615036" />
+      <entry key="M10" value="15.37194519275052" />
+      <entry key="M15" value="21.726970738154808" />
+      <entry key="M30" value="42.867889087583336" />
+      <entry key="H1" value="78.32835215458915" />
+      <entry key="H2" value="115.64699190816842" />
+      <entry key="H4" value="143.66957675199797" />
+      <entry key="D1" value="174.0012154291728" />
+      <entry key="W1" value="179.97915495788064" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000000000000013" />
+      <entry key="S2" value="1.0003158240299272" />
+      <entry key="S5" value="1.0642981616102487" />
+      <entry key="S10" value="1.411375268606002" />
+      <entry key="S30" value="2.592491658740052" />
+      <entry key="S60" value="3.5144244986461013" />
+      <entry key="M2" value="4.5648683295083305" />
+      <entry key="M5" value="7.4300749074799235" />
+      <entry key="M10" value="11.417860535776564" />
+      <entry key="M15" value="14.417473869606745" />
+      <entry key="M30" value="20.423327248498797" />
+      <entry key="H1" value="26.18524822909491" />
+      <entry key="H2" value="30.410855182833032" />
+      <entry key="H4" value="33.00594522975782" />
+      <entry key="D1" value="35.47038846605544" />
+      <entry key="W1" value="35.923550663808335" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.598804267295505E-14" />
+      <entry key="MS500" value="0.00175648514886351" />
+      <entry key="S2" value="0.2680529762980916" />
+      <entry key="S5" value="1.007055108158092" />
+      <entry key="S10" value="2.189827315825376" />
+      <entry key="S30" value="4.978054208829306" />
+      <entry key="S60" value="6.808350170128396" />
+      <entry key="M2" value="9.013051661902967" />
+      <entry key="M5" value="16.22347852377378" />
+      <entry key="M10" value="26.725369679809848" />
+      <entry key="M15" value="36.09103487680197" />
+      <entry key="M30" value="63.255118838771864" />
+      <entry key="H1" value="104.49141300534863" />
+      <entry key="H2" value="146.04529181577496" />
+      <entry key="H4" value="176.66880238041858" />
+      <entry key="D1" value="209.47041455105327" />
+      <entry key="W1" value="215.9025338984826" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MAvXFbbwXCUVpd1tnO4uqTYizh" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultGoTemplateProperty": "Go File",
+    "Go Build.RUN.executor": "Debug",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.GoLinterPluginOnboardingV2": "true",
+    "RunOnceActivity.GoLinterPluginStorageMigration": "true",
+    "RunOnceActivity.GoOptimizationToolWindowEnableInLayout.v333333": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.go.analysis.ui.options.defaults": "true",
+    "RunOnceActivity.go.formatter.settings.were.checked": "true",
+    "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "main",
+    "go.sdk.automatically.set": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "/home/fabio/Projects/green-route",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/internal/handler" />
+      <recent name="$PROJECT_DIR$/internal/service" />
+      <recent name="$PROJECT_DIR$/internal/repository" />
+      <recent name="$PROJECT_DIR$/internal/domain" />
+      <recent name="$PROJECT_DIR$/internal/dto" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="RUN" type="GoApplicationRunConfiguration" factoryName="Go Application">
+      <module name="green-route" />
+      <working_directory value="$PROJECT_DIR$" />
+      <kind value="PACKAGE" />
+      <package value="github.com/fabiottavares/green-route-api/cmd/api" />
+      <directory value="$PROJECT_DIR$" />
+      <auto_managed_config_id value="$PROJECT_DIR$/cmd/api" />
+      <method v="2">
+        <option name="ToolBeforeRunTask" enabled="true" actionId="Tool_External Tools_Generate Swagger Docs" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-gosdk-63c95d513abe-08e7ff217c2b-org.jetbrains.plugins.go.sharedIndexes.bundled-GO-262.10968.67" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-GO-262.10968.67" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="8fe927d6-a4ae-4a88-8ab7-c4e48b5f1d64" name="Changes" comment="" />
+      <created>1794806223600</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794806223600</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VgoModernizerVersionTracker">
+    <upgrades>
+      <map>
+        <entry key="$PROJECT_DIR$/go.mod">
+          <value>
+            <VersionUpgradeInfo>
+              <version>1.27</version>
+              <timestamp>1794806227643</timestamp>
+            </VersionUpgradeInfo>
+          </value>
+        </entry>
+      </map>
+    </upgrades>
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
+          <url>file://$PROJECT_DIR$/internal/server/server.go</url>
+          <line>2</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="DlvLineBreakpoint">
+          <url>file://$PROJECT_DIR$/internal/handler/account_handler.go</url>
+          <line>2</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

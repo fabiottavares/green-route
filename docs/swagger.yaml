@@ -15,6 +15,109 @@ definitions:
         example: Account name
         type: string
     type: object
+  '[Domain]-Coordinate':
+    properties:
+      latitude:
+        example: -21.2453
+        type: number
+      longitude:
+        example: -44.9999
+        type: number
+    type: object
+  '[Domain]-NearestRoute':
+    properties:
+      closestPoint:
+        $ref: '#/definitions/[Domain]-Coordinate'
+      route:
+        $ref: '#/definitions/[Domain]-Route'
+    type: object
+  '[Domain]-Route':
+    properties:
+      accountId:
+        example: 550e8400-e29b-41d4-a716-446655440003
+        type: string
+      createdAt:
+        example: "2026-11-16T02:35:50.027552Z"
+        type: string
+      geometry:
+        items:
+          $ref: '#/definitions/[Domain]-Coordinate'
+        type: array
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440001
+        type: string
+      name:
+        example: Route name
+        type: string
+      schedules:
+        items:
+          $ref: '#/definitions/[Domain]-RouteSchedule'
+        type: array
+      updatedAt:
+        example: "2026-11-16T02:35:50.027552Z"
+        type: string
+    type: object
+  '[Domain]-RouteSchedule':
+    properties:
+      endAt:
+        example: "02:00"
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      startAt:
+        example: "22:00"
+        type: string
+      weekday:
+        $ref: '#/definitions/[Domain]-Weekday'
+    type: object
+  '[Domain]-Weekday':
+    properties:
+      code:
+        example: MONDAY
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      name:
+        example: Monday
+        type: string
+    type: object
+  '[Dto]-Coordinate':
+    properties:
+      latitude:
+        example: -21.2453
+        type: number
+      longitude:
+        example: -44.9999
+        type: number
+    type: object
+  '[Dto]-CreateRouteRequest':
+    properties:
+      geometry:
+        items:
+          $ref: '#/definitions/[Dto]-Coordinate'
+        type: array
+      name:
+        example: Route name
+        type: string
+      schedules:
+        items:
+          $ref: '#/definitions/[Dto]-CreateRouteScheduleRequest'
+        type: array
+    type: object
+  '[Dto]-CreateRouteScheduleRequest':
+    properties:
+      endAt:
+        example: "10:30"
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      startAt:
+        example: "08:00"
+        type: string
+    type: object
   '[Dto]-ErrorResponse':
     properties:
       error:
@@ -233,4 +336,95 @@ paths:
       summary: Redefinir senha
       tags:
       - Auth
+  /route/create:
+    post:
+      consumes:
+      - application/json
+      description: Cria uma rota com nome, geometria (lista de coordenadas, mínimo
+        2 pontos) e horários opcionais por dia da semana.
+      parameters:
+      - description: Dados da rota
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/[Dto]-CreateRouteRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/[Domain]-Route'
+        "400":
+          description: Corpo ou dados inválidos
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "500":
+          description: Erro interno
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Cadastra uma nova rota
+      tags:
+      - Route
+  /route/find-all:
+    get:
+      description: Retorna todas as rotas ativas, com geometria e horários.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/[Domain]-Route'
+            type: array
+        "500":
+          description: Erro interno
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Lista as rotas
+      tags:
+      - Route
+  /route/nearest:
+    get:
+      description: Recebe uma coordenada e retorna a rota mais próxima e o ponto da
+        rota mais perto da coordenada. Endpoint público.
+      parameters:
+      - default: -21.2453
+        description: Latitude
+        example: -21.2453
+        in: query
+        name: latitude
+        required: true
+        type: number
+      - default: -44.9999
+        description: Longitude
+        example: -44.9999
+        in: query
+        name: longitude
+        required: true
+        type: number
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/[Domain]-NearestRoute'
+        "400":
+          description: Coordenada inválida
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "404":
+          description: Nenhuma rota encontrada
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+        "500":
+          description: Erro interno
+          schema:
+            $ref: '#/definitions/[Dto]-ErrorResponse'
+      summary: Localiza a rota mais próxima
+      tags:
+      - Route
 swagger: "2.0"

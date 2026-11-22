@@ -23,6 +23,7 @@ var publicRoutes = map[string]struct{}{
 	"POST /register":               {},
 	"POST /request-reset-password": {},
 	"POST /reset-password":         {},
+	"GET /route/nearest":           {},
 }
 
 // Prefixos públicos (ex.: documentação do Swagger)
