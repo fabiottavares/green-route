@@ -44,6 +44,21 @@ function errorMessage(body: unknown, response: Response): string {
   return response.statusText || `HTTP ${response.status}`
 }
 
+/**
+ * A API responde todo sucesso com JSON dentro de um envelope de uma chave
+ * (`{ "nearest": {...} }`, `{ "route": {...} }`, `{ "routes": [...] }`), mas o Swagger declara
+ * o objeto puro e é dele que vêm os tipos gerados. Desembrulhar aqui, no único ponto de saída
+ * HTTP, alinha a resposta ao contrato sem espalhar `.nearest`/`.route` pelas features.
+ * Se o backend passar a responder sem envelope, nada muda: só objetos de UMA chave cujo valor
+ * é objeto ou array são desembrulhados, e nenhum modelo da API tem esse formato.
+ */
+function unwrapEnvelope(body: unknown): unknown {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return body
+  const values = Object.values(body)
+  const [inner] = values
+  return values.length === 1 && inner !== null && typeof inner === 'object' ? inner : body
+}
+
 export async function httpClient<T>(url: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API_BASE_PATH}${url}`, {
     ...init,
@@ -58,5 +73,5 @@ export async function httpClient<T>(url: string, init: RequestInit = {}): Promis
     throw new ApiError(response.status, errorMessage(body, response))
   }
 
-  return body as T
+  return unwrapEnvelope(body) as T
 }

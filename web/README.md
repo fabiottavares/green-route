@@ -34,9 +34,13 @@ src/
   components/
     brand/           # Logo, Wordmark
     layout/          # AppShell
+    map/             # BaseMap, RouteLine, MapPin, FitBounds: mapa sem regra de negócio
     ui/              # componentes shadcn/ui (npx shadcn@latest add <nome>)
-  features/          # auth, routes, nearest (fases seguintes)
-  pages/             # telas
+  features/
+    nearest/         # busca pública da rota mais próxima (index.ts = API pública)
+  hooks/             # useGeolocation, useColorScheme
+  lib/               # geo (conversões lat/lng), weekdays, query-client, query-keys, brand-colors
+  pages/             # telas: só compõem features
   styles/brand.css   # paleta da marca (fonte única das cores)
   index.css          # tokens semânticos do shadcn → paleta da marca
 ```
@@ -47,5 +51,9 @@ src/
 - **Telas não chamam `fetch`.** Use as funções de `@/api`. Erros chegam como `ApiError` (`status` + mensagem da API).
 - **401 global:** `onUnauthorized(() => ...)` permite reagir (ir para `/entrar`) sem acoplar o cliente HTTP ao roteador.
 - **Cores só por token.** Use `bg-primary`, `text-muted-foreground`, `bg-forest`, `bg-material-glass` etc. Hex só em `styles/brand.css`.
-- Tema escuro segue `prefers-color-scheme`.
+- **Envelope das respostas.** A API responde `{ "nearest": {...} }`, `{ "route": {...} }` etc., mas o Swagger declara o objeto puro. O `http-client` desembrulha envelopes de uma chave; as features usam os tipos gerados direto.
+- **Coordenadas.** A API usa `{ latitude, longitude }` e o MapLibre `[lng, lat]`. Converta só com `lib/geo.ts` (`toLngLat`, `toLngLatList`, `isLatLng`).
+- **Features não se importam entre si.** Página → `@/features/<nome>`; o que é comum (mapa, geo, hooks) fica em `components/`, `lib/` e `hooks/`. Chaves de cache ficam em `lib/query-keys.ts` para uma feature invalidar a outra sem conhecê-la.
+- **Mapa sob demanda.** O MapLibre (~300 kB gzip) só é baixado quando o mapa aparece (`lazy`), por isso o aviso de chunk grande no build é esperado e se refere a esse chunk.
+- Tema escuro segue `prefers-color-scheme` (inclusive o estilo do mapa).
 - `openapi-typescript` não foi usado porque exige TypeScript 5 como peer; o orval não tem essa dependência e converte o Swagger 2.0 sozinho.
