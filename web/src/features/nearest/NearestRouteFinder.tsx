@@ -1,5 +1,6 @@
 import { Loader2, LocateFixed } from 'lucide-react'
 import { lazy, Suspense } from 'react'
+import { StatusMessage } from '@/components/feedback/StatusMessage'
 import { Button } from '@/components/ui/button'
 import { useGeolocation, type GeolocationState } from '@/hooks/useGeolocation'
 import { cn } from '@/lib/utils'
@@ -51,17 +52,7 @@ export function NearestRouteFinder() {
           {buttonLabel(geolocation, searching)}
         </Button>
 
-        {status && (
-          <p
-            role={status.tone === 'error' ? 'alert' : 'status'}
-            className={cn(
-              'rounded-2xl border p-4 text-sm',
-              status.tone === 'error' ? 'border-destructive/30 bg-destructive/10 text-destructive' : 'text-muted-foreground',
-            )}
-          >
-            {status.text}
-          </p>
-        )}
+        {status && <StatusMessage tone={status.tone}>{status.text}</StatusMessage>}
 
         {nearest.data && <NearestRouteDetails route={nearest.data} />}
       </aside>

@@ -26,7 +26,9 @@ const unauthorizedListeners = new Set<UnauthorizedListener>()
  */
 export function onUnauthorized(listener: UnauthorizedListener): () => void {
   unauthorizedListeners.add(listener)
-  return () => unauthorizedListeners.delete(listener)
+  return () => {
+    unauthorizedListeners.delete(listener)
+  }
 }
 
 async function parseBody(response: Response): Promise<unknown> {

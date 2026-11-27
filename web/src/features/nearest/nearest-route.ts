@@ -1,6 +1,7 @@
 import { skipToken, useQuery } from '@tanstack/react-query'
 import { useCallback } from 'react'
-import { ApiError, getRouteNearest, type DomainNearestRoute, type DomainRouteSchedule } from '@/api'
+import { getRouteNearest, type DomainNearestRoute, type DomainRouteSchedule } from '@/api'
+import { apiErrorMessage } from '@/lib/api-error-message'
 import { distanceInMeters, isLatLng, toLngLatList, type LatLng, type LngLat } from '@/lib/geo'
 import { routeKeys } from '@/lib/query-keys'
 import { sortSchedules } from '@/lib/weekdays'
@@ -46,6 +47,9 @@ export const NEAREST_ROUTE_EMPTY_MESSAGE = 'Ainda não há rotas de coleta cadas
 
 /** Mensagem para a pessoa, em português; o texto da API (em inglês) fica só no `ApiError`. */
 export function describeNearestRouteError(error: unknown): string {
-  if (error instanceof ApiError && error.status === 404) return NEAREST_ROUTE_EMPTY_MESSAGE
-  return 'Não foi possível buscar a rota mais próxima. Tente de novo em instantes.'
+  return apiErrorMessage(
+    error,
+    { 404: NEAREST_ROUTE_EMPTY_MESSAGE },
+    'Não foi possível buscar a rota mais próxima. Tente de novo em instantes.',
+  )
 }
