@@ -393,14 +393,12 @@ paths:
       parameters:
       - default: -21.2453
         description: Latitude
-        example: -21.2453
         in: query
         name: latitude
         required: true
         type: number
       - default: -44.9999
         description: Longitude
-        example: -44.9999
         in: query
         name: longitude
         required: true

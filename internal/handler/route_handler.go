@@ -116,8 +116,8 @@ func (h *RouteHandler) FindAll(writer http.ResponseWriter, request *http.Request
 // @Description  Recebe uma coordenada e retorna a rota mais próxima e o ponto da rota mais perto da coordenada. Endpoint público.
 // @Tags         Route
 // @Produce      json
-// @Param        latitude  query number true "Latitude"  default(-21.2453) example(-21.2453)
-// @Param        longitude query number true "Longitude" default(-44.9999) example(-44.9999)
+// @Param        latitude  query number true "Latitude"  default(-21.2453)
+// @Param        longitude query number true "Longitude" default(-44.9999)
 // @Success      200 {object} domain.NearestRoute
 // @Failure      400 {object} dto.ErrorResponse "Coordenada inválida"
 // @Failure      404 {object} dto.ErrorResponse "Nenhuma rota encontrada"

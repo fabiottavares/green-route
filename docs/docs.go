@@ -349,7 +349,6 @@ const docTemplate = `{
                     {
                         "type": "number",
                         "default": -21.2453,
-                        "example": -21.2453,
                         "description": "Latitude",
                         "name": "latitude",
                         "in": "query",
@@ -358,7 +357,6 @@ const docTemplate = `{
                     {
                         "type": "number",
                         "default": -44.9999,
-                        "example": -44.9999,
                         "description": "Longitude",
                         "name": "longitude",
                         "in": "query",
