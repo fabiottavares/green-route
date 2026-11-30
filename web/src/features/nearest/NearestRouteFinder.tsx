@@ -1,9 +1,9 @@
 import { Loader2, LocateFixed } from 'lucide-react'
 import { lazy, Suspense } from 'react'
 import { StatusMessage } from '@/components/feedback/StatusMessage'
+import { MapPlaceholder } from '@/components/map/MapPlaceholder'
 import { Button } from '@/components/ui/button'
 import { useGeolocation, type GeolocationState } from '@/hooks/useGeolocation'
-import { cn } from '@/lib/utils'
 import { describeNearestRouteError, NEAREST_ROUTE_EMPTY_MESSAGE, useNearestRoute } from './nearest-route'
 import { NearestRouteDetails } from './NearestRouteDetails'
 
@@ -42,7 +42,7 @@ export function NearestRouteFinder() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <Suspense fallback={<div className={cn(MAP_SIZE, 'animate-pulse rounded-3xl border bg-muted')} />}>
+      <Suspense fallback={<MapPlaceholder className={MAP_SIZE} />}>
         <NearestRouteMap origin={origin} route={nearest.data} className={MAP_SIZE} />
       </Suspense>
 

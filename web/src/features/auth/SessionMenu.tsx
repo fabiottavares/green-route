@@ -1,10 +1,15 @@
 import { Link } from '@tanstack/react-router'
-import { UserRound } from 'lucide-react'
+import { Route, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { LogoutButton } from './LogoutButton'
 import { useSession } from './session'
 
-/** Ações de sessão do cabeçalho: "Entrar" para quem está deslogado; "Minha conta" e "Sair" para quem está logado. */
+const ACTIVE_LINK = { 'aria-current': 'page', className: 'bg-muted' } as const
+
+/**
+ * Ações de sessão do cabeçalho: "Entrar" para quem está deslogado; "Minhas rotas", "Minha conta" e "Sair"
+ * para quem está logado. Em telas estreitas os links mostram só o ícone (o nome fica para leitores de tela).
+ */
 export function SessionMenu() {
   const { data: account, isPending } = useSession()
 
@@ -22,9 +27,15 @@ export function SessionMenu() {
   return (
     <nav aria-label="Conta" className="flex items-center gap-1">
       <Button asChild variant="ghost">
-        <Link to="/conta" activeProps={{ 'aria-current': 'page', className: 'bg-muted' }}>
+        <Link to="/rotas" activeProps={ACTIVE_LINK}>
+          <Route data-icon="inline-start" />
+          <span className="max-sm:sr-only">Minhas rotas</span>
+        </Link>
+      </Button>
+      <Button asChild variant="ghost">
+        <Link to="/conta" activeProps={ACTIVE_LINK}>
           <UserRound data-icon="inline-start" />
-          Minha conta
+          <span className="max-sm:sr-only">Minha conta</span>
         </Link>
       </Button>
       <LogoutButton variant="ghost" />

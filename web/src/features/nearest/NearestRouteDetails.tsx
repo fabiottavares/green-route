@@ -1,6 +1,6 @@
 import { CalendarClock, Footprints, Route } from 'lucide-react'
+import { ScheduleList } from '@/components/schedule/ScheduleList'
 import { formatDistance } from '@/lib/geo'
-import { weekdayLabel } from '@/lib/weekdays'
 import type { NearestRoute } from './nearest-route'
 
 export function NearestRouteDetails({ route }: { route: NearestRoute }) {
@@ -26,20 +26,7 @@ export function NearestRouteDetails({ route }: { route: NearestRoute }) {
           <CalendarClock className="size-4" aria-hidden />
           Horários da coleta
         </h3>
-        {route.schedules.length > 0 ? (
-          <ul className="divide-y text-sm">
-            {route.schedules.map((schedule, index) => (
-              <li key={schedule.id ?? index} className="flex justify-between gap-4 py-1.5">
-                <span>{weekdayLabel(schedule.weekday?.code)}</span>
-                <span className="tabular-nums text-muted-foreground">
-                  {schedule.startAt} – {schedule.endAt}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-muted-foreground">Esta rota ainda não tem horários cadastrados.</p>
-        )}
+        <ScheduleList schedules={route.schedules} emptyText="Esta rota ainda não tem horários cadastrados." />
       </section>
     </article>
   )

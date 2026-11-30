@@ -17,7 +17,7 @@ export function isLatLng(coordinate: DomainCoordinate | undefined): coordinate i
   return Number.isFinite(coordinate?.latitude) && Number.isFinite(coordinate?.longitude)
 }
 
-/** API `{ latitude, longitude }` → MapLibre `[lng, lat]`. Única conversão de ordem do front. */
+/** API `{ latitude, longitude }` → MapLibre `[lng, lat]`. Com `fromLngLat`, as únicas conversões de ordem do front. */
 export function toLngLat({ latitude, longitude }: LatLng): LngLat {
   return [longitude, latitude]
 }
@@ -25,6 +25,16 @@ export function toLngLat({ latitude, longitude }: LatLng): LngLat {
 /** Converte a geometria da API descartando pontos incompletos. */
 export function toLngLatList(coordinates: DomainCoordinate[] | undefined): LngLat[] {
   return (coordinates ?? []).filter(isLatLng).map(toLngLat)
+}
+
+/** MapLibre/terra-draw `[lng, lat]` → API `{ latitude, longitude }`. Conversão inversa de `toLngLat`. */
+export function fromLngLat([longitude, latitude]: LngLat): LatLng {
+  return { latitude, longitude }
+}
+
+/** Linha desenhada no mapa → geometria no formato da API. */
+export function fromLngLatList(points: LngLat[]): LatLng[] {
+  return points.map(fromLngLat)
 }
 
 const EARTH_RADIUS_METERS = 6_371_008.8

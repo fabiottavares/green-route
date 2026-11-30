@@ -1,12 +1,6 @@
+import { formatDate } from '@/lib/format-date'
 import { LogoutButton } from './LogoutButton'
 import { useSession } from './session'
-
-const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long' })
-
-function formatDate(value: string | undefined): string | null {
-  const date = value ? new Date(value) : null
-  return date && !Number.isNaN(date.getTime()) ? dateFormat.format(date) : null
-}
 
 /** Dados da conta logada (`GET /account`). A tela que usa este componente exige login. */
 export function AccountDetails() {

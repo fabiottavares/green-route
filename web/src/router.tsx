@@ -9,12 +9,13 @@ import {
 import type { QueryClient } from '@tanstack/react-query'
 import { sessionQueryOptions } from '@/features/auth'
 import { queryClient } from '@/lib/query-client'
-import { accountKeys } from '@/lib/query-keys'
+import { accountKeys, removeAccountData } from '@/lib/query-keys'
 import { AccountPage } from '@/pages/AccountPage'
 import { ErrorPage } from '@/pages/ErrorPage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { RootLayout } from '@/pages/RootLayout'
+import { RoutesPage } from '@/pages/RoutesPage'
 
 /*
  * Árvore de telas. Duas rotas sem caminho (`id`) separam o acesso:
@@ -22,6 +23,7 @@ import { RootLayout } from '@/pages/RootLayout'
  * - `_authenticated`: telas que exigem login. Quem está deslogado vai para /entrar?redirect=<origem>.
  * As duas consultam a mesma query de `GET /account` (`sessionQueryOptions`).
  * Telas com formulário são carregadas sob demanda: zod e react-hook-form não pesam na busca pública.
+ * Em /rotas/nova o mapa (MapLibre + terra-draw) é carregado à parte, só quando aparece.
  */
 
 interface RouterContext {
@@ -92,10 +94,22 @@ const accountRoute = createRoute({
   component: AccountPage,
 })
 
+const routesRoute = createRoute({
+  getParentRoute: () => authenticatedRoute,
+  path: 'rotas',
+  component: RoutesPage,
+})
+
+const newRouteRoute = createRoute({
+  getParentRoute: () => authenticatedRoute,
+  path: 'rotas/nova',
+  component: lazyRouteComponent(() => import('@/pages/NewRoutePage'), 'NewRoutePage'),
+})
+
 const routeTree = rootRoute.addChildren([
   homeRoute,
   guestRoute.addChildren([loginRoute, registerRoute]),
-  authenticatedRoute.addChildren([accountRoute]),
+  authenticatedRoute.addChildren([accountRoute, routesRoute, newRouteRoute]),
 ])
 
 export const router = createRouter({
@@ -116,8 +130,9 @@ export function redirectToLoginIfProtected() {
   if (!matches.some((match) => match.routeId === authenticatedRoute.id)) return
 
   // Grava "deslogado" já: senão /entrar ainda veria a sessão antiga em cache e devolveria
-  // a pessoa para a tela protegida, que daria 401 de novo.
+  // a pessoa para a tela protegida, que daria 401 de novo. Os dados da conta saem do cache.
   queryClient.setQueryData(accountKeys.session(), null)
+  removeAccountData(queryClient)
   void router.navigate({ to: '/entrar', search: { redirect: location.href }, replace: true })
 }
 
@@ -128,5 +143,7 @@ declare module '@tanstack/react-router' {
   interface HistoryState {
     /** E-mail recém-cadastrado, para preencher /entrar sem expô-lo na URL. */
     registeredEmail?: string
+    /** Nome da rota recém-criada, para o aviso de sucesso em /rotas. */
+    createdRouteName?: string
   }
 }

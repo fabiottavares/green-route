@@ -2,7 +2,7 @@ import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/r
 import { useNavigate } from '@tanstack/react-router'
 import { getAccount, postLogin, postLogout, postRegister, type DtoLoginRequest, type DtoRegisterRequest } from '@/api'
 import { hasStatus } from '@/lib/api-error-message'
-import { accountKeys } from '@/lib/query-keys'
+import { accountKeys, removeAccountData } from '@/lib/query-keys'
 
 /**
  * `GET /account` é a única fonte de "está logado": `DomainAccount` = logado, `null` = deslogado.
@@ -26,12 +26,18 @@ export function useSession() {
   return useQuery(sessionQueryOptions)
 }
 
-/** `POST /login` (204 + cookie). A sessão só é dada como aberta depois de reler `GET /account`. */
+/**
+ * `POST /login` (204 + cookie). A sessão só é dada como aberta depois de reler `GET /account`.
+ * Descarta dados de conta que tenham sobrado no cache (ex.: sessão anterior que expirou).
+ */
 export function useLogin() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (credentials: DtoLoginRequest) => postLogin(credentials),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: accountKeys.session() }),
+    onSuccess: () => {
+      removeAccountData(queryClient)
+      return queryClient.invalidateQueries({ queryKey: accountKeys.session() })
+    },
   })
 }
 
@@ -45,6 +51,7 @@ export function useRegister() {
 /**
  * `POST /logout` e volta para `/`. Sai da tela antes de invalidar a sessão: assim o 401 da
  * releitura de `GET /account` acontece numa tela pública e não manda para `/entrar`.
+ * Os dados da conta (ex.: "Minhas rotas") saem do cache para a próxima pessoa não vê-los.
  */
 export function useLogout() {
   const queryClient = useQueryClient()
@@ -53,6 +60,7 @@ export function useLogout() {
     mutationFn: () => postLogout(),
     onSuccess: async () => {
       await navigate({ to: '/' })
+      removeAccountData(queryClient)
       await queryClient.invalidateQueries({ queryKey: accountKeys.session() })
     },
   })
