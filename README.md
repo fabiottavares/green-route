@@ -1,134 +1,75 @@
-# Green Route (RotaVerde)
+<!-- markdownlint-disable MD033 -->
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.png">
+    <img src=".github/assets/logo.png" alt="Rota Verde" width="420">
+  </picture>
+</h1>
 
-Aplicação para cadastrar rotas no mapa, com os dias e horários em que cada uma passa, e para encontrar a rota mais próxima de um ponto qualquer.
+<p align="center"><strong>Saber por onde a reciclagem passa.</strong></p>
 
-- **API** em Go (`net/http` puro) com PostgreSQL + PostGIS.
-- **Front** (`web/`): SPA em React + TypeScript (Vite) com mapa MapLibre.
+## A história
 
-## Funcionalidades
+Muita gente quer separar o lixo, mas não sabe para onde levar. As cooperativas e empresas de reciclagem têm rotas de coleta e pontos de entrega, só que essa informação quase nunca chega a quem mora no caminho. Sem saber quando e onde entregar, o reciclável acaba no lixo comum, e quem perde primeiro são os catadores, que vivem do material que chega até eles.
 
-- Cadastro, login e logout. A sessão é um JWT num cookie HttpOnly `access_token`.
-- Redefinição de senha por e-mail (SMTP).
-- Cadastro de rota: nome, traçado (LineString) e horários por dia da semana.
-- Listagem das rotas da conta logada.
-- Busca pública da rota mais próxima de uma coordenada, que devolve a rota e o ponto dela mais perto da coordenada (consulta espacial no PostGIS).
+O Rota Verde nasceu para fomentar a economia verde aproximando esses dois lados:
 
-## Stack
+- **Cooperativas e empresas de reciclagem** cadastram suas rotas no mapa, com os dias e horários em que cada uma passa.
+- **Qualquer pessoa** abre o mapa, sem precisar de conta, e descobre a rota mais próxima de onde está e quando ela passa.
 
-| Camada | Tecnologias |
-| --- | --- |
-| API | Go 1.27, pgx v5, golang-migrate, golang-jwt, bcrypt (`x/crypto`), swaggo (Swagger) |
-| Banco | PostgreSQL 18 + PostGIS 3.6 |
-| Front | React 19, TypeScript, Vite, TanStack Router/Query, react-hook-form + zod, Tailwind 4 + shadcn/ui, MapLibre + terra-draw, orval |
+Quando mais gente conhece as rotas, mais gente se anima a separar o lixo e entregar nos pontos. Com o tempo isso vira hábito e consciência ambiental. Cada entrega a mais é material que volta para a cadeia produtiva, e é renda a mais para os catadores e catadoras de recicláveis.
 
-## Estrutura
+## O que dá para fazer
 
-```text
-cmd/api/              # main: sobe o servidor e faz o shutdown gracioso
-internal/
-  server/             # monta dependências e registra as rotas HTTP
-  handler/            # handlers HTTP (com anotações do Swagger)
-  service/            # regras de negócio (conta, rota, e-mail)
-  repository/         # acesso ao banco (pgx)
-  domain/             # entidades
-  dto/                # requests e responses
-  middleware/         # autenticação, CORS e log
-  auth/               # JWT e hash de senha
-  database/           # conexão e migrations (embutidas no binário)
-  env/                # leitura da configuração
-docs/                 # Swagger gerado pelo swag (não editar à mão)
-web/                  # front-end (ver web/README.md)
-```
+- Encontrar a rota de coleta mais próxima de um ponto no mapa (público).
+- Criar uma conta para a cooperativa ou empresa.
+- Desenhar uma rota no mapa e informar os dias e horários de passagem.
+- Ver as rotas cadastradas pela própria conta.
+
+![Busca da rota mais próxima: o mapa mostra a rota de coleta, a localização da pessoa e o ponto da rota mais perto dela, ao lado da distância e dos horários da coleta](.github/assets/rota-mais-proxima.png)
 
 ## Como rodar
 
-### Tudo com Docker (banco + API)
+Você precisa de [Docker](https://www.docker.com/) e de [Node.js](https://nodejs.org/) (para o front).
+
+### 1. Banco e API
+
+Na raiz do projeto:
 
 ```bash
 docker compose up -d
 ```
 
-- API: http://localhost:9000
-- Swagger: http://localhost:9000/swagger/index.html
-- Banco: `localhost:5433` (usuário `postgres`, senha `postgres`, base `green_route`)
+Isso sobe o PostgreSQL com PostGIS e a API. As migrations rodam sozinhas.
 
-As migrations rodam sozinhas quando a API sobe.
+- API: <http://localhost:9000>
+- Documentação da API (Swagger): <http://localhost:9000/swagger/index.html>
 
-### Front
+### 2. Front
 
 ```bash
 cd web
-cp .env.example .env   # opcional: API_PROXY_TARGET, padrão http://localhost:9000
 npm install
-npm run dev            # http://localhost:5173
+npm run dev
 ```
 
-O front chama sempre `/api/...`, e em desenvolvimento o proxy do Vite repassa para a API sem o prefixo. Os scripts, a estrutura e as regras do front estão em [web/README.md](web/README.md).
+Acesse <http://localhost:5173>.
 
-### API fora do Docker
+O front repassa as chamadas `/api` para `http://localhost:9000`. Para apontar para outra API, copie `web/.env.example` para `web/.env` e ajuste `API_PROXY_TARGET`.
 
-Requer Go 1.27+ e um PostgreSQL com PostGIS (pode ser só o serviço `db` do compose: `docker compose up -d db`).
+### Rodando a API sem Docker
 
-A API **não lê o arquivo `.env`**: a configuração vem só das variáveis de ambiente. Uma forma de carregar o `.env` no bash:
+Requer Go 1.27+ e um PostgreSQL com PostGIS (pode ser só o banco do compose: `docker compose up -d db`, que fica na porta `5433`).
+
+A API não lê o arquivo `.env` sozinha, então carregue as variáveis antes de subir:
 
 ```bash
-cp .env.example .env   # ajuste DB_PORT=5433 e DB_NAME=green_route se usar o banco do compose
+cp .env.example .env   # com o banco do compose: DB_PORT=5433 e DB_NAME=green_route
 set -a; source .env; set +a
 go run ./cmd/api
 ```
 
-## Configuração
+## Saiba mais
 
-| Variável | Padrão | Descrição |
-| --- | --- | --- |
-| `APP_PORT` | `9000` | Porta HTTP da API |
-| `APP_HOST` | `http://localhost` | Origem usada na configuração de CORS |
-| `JWT_SECRET` | `123456` | Segredo de assinatura do JWT. **Troque fora do ambiente local** |
-| `JWT_DURATION` | `2h` | Validade do token (formato `time.ParseDuration`) |
-| `DB_HOST` / `DB_PORT` | `localhost` / `5432` | Endereço do PostgreSQL |
-| `DB_USER` / `DB_PASSWORD` | `postgres` / `-` | Credenciais do banco |
-| `DB_NAME` | `postgres` | Nome da base |
-| `DB_SSLMODE` | `disable` | `sslmode` do PostgreSQL |
-| `MAIL_HOST`, `MAIL_PORT`, `MAIL_USER`, `MAIL_PASSWORD`, `MAIL_FROM` | — | SMTP usado na redefinição de senha |
-
-`APP_NAME`, `APP_CONTEXT_PATH` e `APP_VERSION` aparecem no `.env.example`, mas hoje não afetam as rotas: a API não tem prefixo de caminho.
-
-O `docker-compose.yml` não define as variáveis `MAIL_*`, então a redefinição de senha só envia e-mail se elas forem adicionadas.
-
-## Endpoints
-
-A documentação completa (corpos, respostas e erros) fica no Swagger, em `/swagger/index.html`.
-
-| Método | Caminho | Acesso | Descrição |
-| --- | --- | --- | --- |
-| `POST` | `/register` | público | Cadastra uma conta |
-| `POST` | `/login` | público | Autentica e grava o cookie `access_token` |
-| `POST` | `/logout` | público | Encerra a sessão |
-| `GET` | `/account` | autenticado | Dados da conta logada |
-| `POST` | `/request-reset-password` | público | Envia o e-mail de redefinição de senha |
-| `POST` | `/reset-password` | público | Redefine a senha |
-| `POST` | `/route/create` | autenticado | Cadastra uma rota com horários |
-| `GET` | `/route/find-all` | autenticado | Lista as rotas da conta |
-| `GET` | `/route/nearest?latitude=&longitude=` | público | Rota mais próxima de uma coordenada |
-
-As coordenadas trafegam como `{ "latitude": ..., "longitude": ... }`. Os dias da semana aceitos são os códigos `MONDAY` a `SUNDAY` e os horários usam o formato `HH:MM`.
-
-## Banco de dados
-
-Todas as tabelas ficam no schema `green_route`:
-
-- `account`: contas (senha com hash, chave de redefinição de senha).
-- `route`: rotas da conta, com `geometry(LineString, 4326)` e índice GIST.
-- `weekday`: dias da semana (seed na própria migration).
-- `route_schedule`: horários de cada rota por dia (`start_at`/`end_at` em `HH:MM`).
-
-As migrations ficam em [internal/database/migration/](internal/database/migration/), são embutidas no binário e aplicadas na inicialização.
-
-## Swagger e cliente do front
-
-O Swagger é a fonte única dos contratos. Depois de mudar um handler ou DTO:
-
-```bash
-swag init -g cmd/api/main.go   # na raiz: regera docs/
-cd web && npm run api:generate # regera o cliente tipado em web/src/api/generated/
-```
+- [ARCHITECTURE.md](ARCHITECTURE.md): stack, estrutura do código, configuração, endpoints e banco de dados.
+- [web/README.md](web/README.md): detalhes do front-end.
