@@ -1,0 +1,35 @@
+/*
+ * Identidade visual RotaVerde: fonte única das cores da marca.
+ * `@theme static` emite as variáveis mesmo sem uso direto e gera utilitários
+ * (`bg-forest`, `text-sun`, `bg-material-glass` ...). Os tokens semânticos do
+ * shadcn em `index.css` apontam para estas variáveis; nunca repita um hex fora daqui.
+ */
+@theme static {
+  /* Paleta principal */
+  --color-forest: #1b5e3f;   /* Verde Floresta: marca, títulos, botões */
+  --color-leaf: #3daa5c;     /* Verde Folha: destaques, sucesso */
+  --color-route: #1f7fa8;    /* Azul Rota: linhas de rota, links */
+  --color-sun: #f5b93a;      /* Amarelo Sol: ponto de coleta, alertas */
+  --color-sand: #f6f3ea;     /* Areia: fundos */
+  --color-charcoal: #1e2a26; /* Carvão: textos */
+
+  /* Neutros de apoio (claro / escuro) */
+  --color-stone: #5b6b64;
+  --color-line: #e2ddd0;
+  --color-night: #121a17;
+  --color-night-card: #1b2622;
+  --color-night-ink: #eef2ee;
+  --color-night-muted: #9fb0a8;
+  --color-night-line: #2b3a34;
+
+  /* Cores por material (padrão da coleta seletiva) */
+  --color-material-paper: #1565c0;
+  --color-material-plastic: #d32f2f;
+  --color-material-glass: #2e9e4f;
+  --color-material-metal: #f9b700;
+  --color-material-organic: #6d4c41;
+  --color-material-non-recyclable: #37474f;
+
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+}
