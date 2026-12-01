@@ -5,7 +5,7 @@ import { LoginForm } from '@/features/auth'
 
 const route = getRouteApi('/_guest/entrar')
 
-/** Tela `/entrar` (pública). Depois de entrar, volta para `?redirect=` ou para `/`. */
+/** Tela `/entrar` (pública). Depois de entrar, volta para `?redirect=` ou para `/buscar`. */
 export function LoginPage() {
   const { redirect } = route.useSearch()
   const registeredEmail = useLocation({ select: (location) => location.state.registeredEmail })
@@ -29,7 +29,7 @@ export function LoginPage() {
       )}
       <LoginForm
         defaultEmail={registeredEmail}
-        onSuccess={() => void router.navigate({ href: redirect ?? '/', replace: true })}
+        onSuccess={() => void router.navigate({ href: redirect ?? '/buscar', replace: true })}
       />
     </FormPanel>
   )

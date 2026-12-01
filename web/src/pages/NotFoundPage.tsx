@@ -7,7 +7,7 @@ export function NotFoundPage() {
       <h1 className="text-3xl">Página não encontrada</h1>
       <p className="text-muted-foreground">O endereço não existe ou mudou de lugar.</p>
       <Button asChild>
-        <Link to="/">Voltar ao início</Link>
+        <Link to="/buscar">Voltar ao início</Link>
       </Button>
     </section>
   )

@@ -58,8 +58,9 @@ Cada feature expõe só o que as páginas e o roteador usam no seu `index.ts`.
 
 | Tela | Caminho | Acesso |
 | --- | --- | --- |
-| Busca da rota mais próxima | `/` | pública |
-| Entrar | `/entrar` | só deslogado (logado vai para `?redirect=` ou `/`) |
+| Apresentação do projeto (sem links para o app) | `/` | pública |
+| Busca da rota mais próxima | `/buscar` | pública |
+| Entrar | `/entrar` | só deslogado (logado vai para `?redirect=` ou `/buscar`) |
 | Criar conta | `/cadastro` | só deslogado |
 | Minha conta | `/conta` | exige login |
 | Minhas rotas | `/rotas` | exige login |

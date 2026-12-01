@@ -49,7 +49,7 @@ export function useRegister() {
 }
 
 /**
- * `POST /logout` e volta para `/`. Sai da tela antes de invalidar a sessão: assim o 401 da
+ * `POST /logout` e volta para `/buscar`. Sai da tela antes de invalidar a sessão: assim o 401 da
  * releitura de `GET /account` acontece numa tela pública e não manda para `/entrar`.
  * Os dados da conta (ex.: "Minhas rotas") saem do cache para a próxima pessoa não vê-los.
  */
@@ -59,7 +59,7 @@ export function useLogout() {
   return useMutation({
     mutationFn: () => postLogout(),
     onSuccess: async () => {
-      await navigate({ to: '/' })
+      await navigate({ to: '/buscar' })
       removeAccountData(queryClient)
       await queryClient.invalidateQueries({ queryKey: accountKeys.session() })
     },

@@ -1,0 +1,21 @@
+/* Rota sendo desenhada (RouteDrawingIllustration). Parada em quem prefere menos movimento. */
+.landing-draw-route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-draw-route {
+    animation: landing-draw-route 5s ease-in-out infinite;
+  }
+}
+
+@keyframes landing-draw-route {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  65%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}

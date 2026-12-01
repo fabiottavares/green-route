@@ -13,6 +13,7 @@ import { accountKeys, removeAccountData } from '@/lib/query-keys'
 import { AccountPage } from '@/pages/AccountPage'
 import { ErrorPage } from '@/pages/ErrorPage'
 import { HomePage } from '@/pages/HomePage'
+import { LandingPage } from '@/pages/LandingPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { RootLayout } from '@/pages/RootLayout'
 import { RoutesPage } from '@/pages/RoutesPage'
@@ -46,9 +47,17 @@ const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: RootLayout,
 })
 
-const homeRoute = createRoute({
+/** Página pública de apresentação do projeto. Não tem links para o app. */
+const landingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
+  component: LandingPage,
+})
+
+/** Início do app: busca da rota mais próxima. */
+const homeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: 'buscar',
   component: HomePage,
 })
 
@@ -59,7 +68,7 @@ const guestRoute = createRoute({
   beforeLoad: async ({ context, search }) => {
     // Se a API estiver fora do ar, a tela de entrar ainda abre (e mostra o erro no envio).
     const account = await context.queryClient.fetchQuery(sessionQueryOptions).catch(() => null)
-    if (account) throw redirect({ href: search.redirect ?? '/', replace: true })
+    if (account) throw redirect({ href: search.redirect ?? '/buscar', replace: true })
   },
 })
 
@@ -107,6 +116,7 @@ const newRouteRoute = createRoute({
 })
 
 const routeTree = rootRoute.addChildren([
+  landingRoute,
   homeRoute,
   guestRoute.addChildren([loginRoute, registerRoute]),
   authenticatedRoute.addChildren([accountRoute, routesRoute, newRouteRoute]),
