@@ -1,6 +1,6 @@
 import { NearestRouteFinder } from '@/features/nearest'
 
-/** Tela `/` (pública): busca da rota de coleta mais próxima. */
+/** Tela `/buscar` (pública): busca da rota de coleta mais próxima. */
 export function HomePage() {
   return (
     <section className="flex flex-col gap-6">

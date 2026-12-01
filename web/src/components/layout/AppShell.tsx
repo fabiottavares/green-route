@@ -11,7 +11,7 @@ export function AppShell({ actions, children }: { actions?: ReactNode; children:
     <div className="flex min-h-svh flex-col">
       <header className="border-b bg-card/80 backdrop-blur">
         <div className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between gap-4 px-4">
-          <Link to="/" className="text-lg" aria-label="RotaVerde, início">
+          <Link to="/buscar" className="text-lg" aria-label="RotaVerde, início">
             <Logo />
           </Link>
           {actions}
