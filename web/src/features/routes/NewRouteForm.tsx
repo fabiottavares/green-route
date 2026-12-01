@@ -6,7 +6,7 @@ import { SubmitButton } from '@/components/form/SubmitButton'
 import { TextField } from '@/components/form/TextField'
 import { MapPlaceholder } from '@/components/map/MapPlaceholder'
 import { Field, FieldDescription, FieldError, FieldGroup, FieldTitle } from '@/components/ui/field'
-import { fromLngLatList } from '@/lib/geo'
+import { distanceInMeters, formatDistance, fromLngLatList, type LatLng } from '@/lib/geo'
 import { useCreateRoute } from './my-routes'
 import { describeCreateRouteError } from './route-errors'
 import { createRouteSchema, MIN_ROUTE_POINTS, type CreateRouteValues } from './route-schemas'
@@ -18,9 +18,12 @@ const MAP_SIZE = 'h-[55svh] min-h-80 sm:h-[28rem]'
 
 const DEFAULT_VALUES: CreateRouteValues = { name: '', geometry: [], schedules: [] }
 
-function pointsLabel(count: number): string {
-  if (count === 0) return 'Nenhum ponto marcado.'
-  return count === 1 ? '1 ponto marcado.' : `${count} pontos marcados.`
+function pathLabel(points: LatLng[]): string {
+  if (points.length === 0) return 'Nenhum ponto marcado.'
+  if (points.length === 1) return 'Ponto de partida marcado.'
+  let meters = 0
+  for (let i = 1; i < points.length; i++) meters += distanceInMeters(points[i - 1]!, points[i]!)
+  return `Trajeto de ${formatDistance(meters)}.`
 }
 
 interface NewRouteFormProps {
@@ -68,12 +71,12 @@ export function NewRouteForm({ onSuccess }: NewRouteFormProps) {
                   <FieldError errors={[fieldState.error]} />
                 ) : (
                   <FieldDescription>
-                    Aproxime o mapa e toque (ou clique) nos pontos do trajeto, na ordem em que a coleta passa. São
-                    necessários pelo menos {MIN_ROUTE_POINTS}.
+                    Aproxime o mapa e toque (ou clique) nos pontos do trajeto, na ordem em que a coleta passa. O
+                    caminho entre eles segue as ruas, respeitando a mão. São necessários pelo menos {MIN_ROUTE_POINTS}.
                   </FieldDescription>
                 )}
                 <p aria-live="polite" className="text-sm text-muted-foreground">
-                  {pointsLabel(field.value.length)}
+                  {pathLabel(field.value)}
                 </p>
               </div>
             </Field>
